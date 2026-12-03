@@ -640,7 +640,7 @@ body{text-align:start}
 .gv-dp__btn .gv-dp__ph{color:var(--muted,#5A6780)}
 .gv-dp__btn>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .gv-dp__ico{width:18px;height:18px;flex:none;color:var(--royal,#0A2A52)}
-.gv-dp__pop{position:absolute;z-index:61;top:calc(100% + 8px);inset-inline-start:0;width:300px;max-width:calc(100vw - 32px);padding:14px;background:var(--white,#fff);border:1px solid var(--line,#E6E9EF);border-radius:16px;box-shadow:0 24px 60px rgba(4,24,50,.18);opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;font-family:var(--f-ar)}
+.gv-dp__pop{position:absolute;z-index:61;top:calc(100% + 10px);left:0;width:300px;max-width:calc(100vw - 24px);padding:14px;background:var(--white,#fff);border:1px solid var(--line,#E6E9EF);border-radius:16px;box-shadow:0 24px 60px rgba(4,24,50,.18);opacity:0;transform:translateY(-6px);visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;font-family:var(--f-ar)}
 .gv-dp.open .gv-dp__pop{opacity:1;transform:none;visibility:visible}
 .gv-dp__head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .gv-dp__title{font-weight:700;font-size:15px;color:var(--navy,#041832)}
@@ -661,7 +661,9 @@ body{text-align:start}
 .gv-dp__link{border:0;background:none;font:600 13px var(--f-ar);color:var(--royal,#0A2A52);cursor:pointer;padding:4px 6px;border-radius:7px}
 .gv-dp__link:hover{background:var(--soft,#EEF1F6)}
 .gv-dp__link--gold{color:#9a6f1c}
-@media (max-width:560px){.gv-dp__pop{position:fixed;inset-inline:16px;top:auto;bottom:16px;width:auto;max-width:none;z-index:2147483000}.gv-dp.open{z-index:2147483000}.gv-dp-on .mbar,.gv-dp-on a.float{visibility:hidden}}
+.gv-dp.open{z-index:62}
+.gv-dp__pop::before{content:"";position:absolute;top:-6px;width:12px;height:12px;background:var(--white,#fff);border-left:1px solid var(--line,#E6E9EF);border-top:1px solid var(--line,#E6E9EF);transform:rotate(45deg);left:var(--gv-arrow,24px)}
+@media (max-width:560px){.gv-dp__pop{padding:12px;border-radius:14px}.gv-dp__day{height:34px;font-size:13px}.gv-dp__dow{font-size:11px}.gv-dp-on .mbar,.gv-dp-on a.float{visibility:hidden}}
 </style>
 <script id="gv-cal-js">
 (function(){
@@ -718,7 +720,19 @@ body{text-align:start}
       paintBtn(); self.close(); btn.focus();
       if(opts.onPick) opts.onPick(parse(s));
     }
-    this.open=function(){ closeAll(self); var s=parse(input.value)||minDate(); focus=s; view=new Date(s.getFullYear(),s.getMonth(),1); render(); wrap.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.documentElement.classList.add('gv-dp-on'); };
+    function place(){
+      var vw=document.documentElement.clientWidth, w=Math.min(300, vw-24), wr=wrap.getBoundingClientRect();
+      pop.style.width=w+'px';
+      var rtl=getComputedStyle(wrap).direction==='rtl';
+      var left = rtl ? wr.right-w : wr.left;            // align with the field's start edge
+      left = Math.max(12, Math.min(left, vw-12-w));      // keep on screen
+      pop.style.left=(left-wr.left)+'px';
+      var arrow = (rtl ? wr.right-28 : wr.left+28) - left; // arrow points at the field
+      pop.style.setProperty('--gv-arrow', Math.max(14, Math.min(arrow-6, w-26))+'px');
+      setTimeout(function(){ var r=pop.getBoundingClientRect(), vh=window.innerHeight; if(r.bottom>vh-12) window.scrollBy({top:r.bottom-vh+16, behavior:'smooth'}); }, 30);
+    }
+    window.addEventListener('resize', function(){ if(self.isOpen()) place(); });
+    this.open=function(){ closeAll(self); var s=parse(input.value)||minDate(); focus=s; view=new Date(s.getFullYear(),s.getMonth(),1); render(); wrap.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.documentElement.classList.add('gv-dp-on'); place(); };
     this.close=function(){ wrap.classList.remove('open'); btn.setAttribute('aria-expanded','false'); if(!document.querySelector('.gv-dp.open')) document.documentElement.classList.remove('gv-dp-on'); };
     this.isOpen=function(){ return wrap.classList.contains('open'); };
     this.refresh=function(){ paintBtn(); if(self.isOpen()) render(); };
