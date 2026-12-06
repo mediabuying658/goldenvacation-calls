@@ -105,6 +105,11 @@ p{margin:0}
 .extra{display:grid;grid-template-columns:1fr 2fr;gap:14px}
 .extra .field.full{grid-column:1/-1}
 .book .btn{height:52px;width:100%}
+.book-call{flex-direction:row;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.book-call h2{font-size:22px;color:var(--navy)}
+.book-call .hint{margin-top:6px}
+.book-call .btn{width:auto;min-width:240px;height:56px;padding:0 32px;font-size:17px}
+@media (max-width:560px){.book-call .btn{width:100%}}
 .hint{font-size:13px;color:var(--muted)}
 
 /* TRUST */
@@ -301,53 +306,16 @@ body{text-align:start}
 
 <main>
   <div class="wrap">
-    <form class="book" id="book" novalidate>
-      <div class="book-head">
+    <div class="book book-call" id="book">
+      <div class="book-call__txt">
         <h2>ابدأ حجزك في أقل من دقيقة</h2>
-        <div class="seg" role="group" aria-label="نوع الحجز">
-          <button type="button" data-type="فندق فقط" aria-pressed="true">فندق فقط</button>
-          <button type="button" data-type="باقة متكاملة" aria-pressed="false">باقة متكاملة</button>
-        </div>
+        <p class="hint">اتصل بنا مباشرة، وأخبر فريقنا بوجهتك وموعد سفرك.</p>
       </div>
-      <div class="fields">
-        <div class="field">
-          <label for="dest">الوجهة</label>
-          <select id="dest">
-            <option value="">اختر الوجهة</option>
-            <option>دبي</option><option>إسطنبول</option><option>المالديف</option><option>جورجيا</option>
-            <option>باكو</option><option>بالي</option><option>شرم الشيخ</option><option>لندن</option>
-            <option value="other">وجهة أخرى</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="cin">تاريخ الوصول</label>
-          <input id="cin" type="date">
-        </div>
-        <div class="field">
-          <label for="cout">تاريخ المغادرة</label>
-          <input id="cout" type="date">
-        </div>
-        <div class="field">
-          <label for="guests">عدد الأفراد</label>
-          <select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select>
-        </div>
-        <a class="btn btn-gold" id="send" href="#" rel="noopener">
-          <svg class="wa-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 14.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
-          اتصل بنا الآن
-        </a>
-      </div>
-      <div class="extra">
-        <div class="field" id="otherWrap" hidden>
-          <label for="other">اكتب الوجهة</label>
-          <input id="other" type="text" placeholder="مثال: فيينا">
-        </div>
-        <div class="field full" id="notesWrap">
-          <label for="notes">ملاحظات (اختياري)</label>
-          <input id="notes" type="text" placeholder="نوع الغرفة، الميزانية، أو أي طلب خاص">
-        </div>
-      </div>
-      <p class="hint">اضغط الزر للاتصال بنا مباشرة، وأخبر فريقنا بتفاصيل طلبك.</p>
-    </form>
+      <a class="btn btn-gold" id="send" href="tel:920011782">
+        <svg class="wa-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3.5l1.5 4.5-2.2 1.4a11 11 0 0 0 5.3 5.3l1.4-2.2L19 14.5V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        اتصل بنا الآن
+      </a>
+    </div>
 
     <section class="trust" aria-label="مزايا الحجز">
       <div><span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></span><span><b><bdi>8</bdi> وجهات</b><small>في آسيا وأوروبا وأفريقيا</small></span></div>
@@ -516,8 +484,8 @@ body{text-align:start}
       return '<article class="card"><div class="ph pk"><img src="'+d.img+'" alt="باكدج '+d.n+'" loading="lazy"><span class="tag">'+tags[d.t]+'</span></div>'+
         '<div class="card-body"><div class="row"><h3>'+d.n+'</h3><span class="dest-country" style="font-size:13px;color:var(--muted)">'+d.c+'</span></div>'+
         '<p class="muted grow">'+d.b+'</p>'+
-        '<div class="price-row"><span class="price"><small>ابتداءً من</small><b><bdi>'+d.p+'</bdi> ر.س <em>/ للفرد</em></b></span>'+
-        '<a class="btn btn-navy" target="_blank" rel="noopener" href="'+wa('مرحبًا، أرغب في حجز باكدج '+d.n+' (ابتداءً من '+d.p+' ر.س للفرد)')+'">احجز</a></div></div></article>';
+        '<div class="price-row"><span class="price"><small>تبدأ من</small><b><bdi>'+d.p+'</bdi> ر.س <em>/ للفرد</em></b></span>'+
+        '<a class="btn btn-navy" target="_blank" rel="noopener" href="'+wa('مرحبًا، أرغب في حجز باكدج '+d.n+' (تبدأ من '+d.p+' ر.س للفرد)')+'">احجز</a></div></div></article>';
     }).join('');
   }
   renderDests('all');
@@ -533,45 +501,13 @@ body{text-align:start}
       '<div class="stars" aria-label="5 نجوم">'+star+star+star+star+star+'</div><h3>'+h.n+'</h3>'+
       '<span style="font-size:14px;color:var(--muted)">'+h.c+'</span>'+
       '<div class="perks">'+h.k.map(function(k){return '<span>'+k+'</span>';}).join('')+'</div>'+
-      '<div class="price-row"><span class="price"><small>ابتداءً من</small><b><bdi>'+h.p+'</bdi> ر.س <em>/ الليلة</em></b></span>'+
+      '<div class="price-row"><span class="price"><small>تبدأ من</small><b><bdi>'+h.p+'</bdi> ر.س <em>/ الليلة</em></b></span>'+
       '<a class="btn btn-gold" target="_blank" rel="noopener" href="'+wa('مرحبًا، أرغب في معرفة سعر '+h.n+' في '+h.c)+'">اطلب السعر</a></div></div></article>';
   }).join('');
 
 
   document.querySelectorAll('a.wa').forEach(function(a){ a.href = wa(a.dataset.msg); });
 
-  var type = 'فندق فقط';
-  document.querySelectorAll('.seg button').forEach(function(b){
-    b.addEventListener('click', function(){
-      type = b.dataset.type;
-      document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed', x===b?'true':'false');});
-    });
-  });
-  var dest = document.getElementById('dest'), otherWrap = document.getElementById('otherWrap'), notesWrap = document.getElementById('notesWrap');
-  dest.addEventListener('change', function(){
-    var o = dest.value === 'other';
-    otherWrap.hidden = !o;
-    notesWrap.classList.toggle('full', !o);
-  });
-  var sendBtn = document.getElementById('send');
-  function buildMsg(){
-    var d = dest.value === 'other' ? (document.getElementById('other').value.trim() || 'وجهة أخرى') : (dest.value || 'لم تحدد بعد');
-    var notes = document.getElementById('notes').value.trim();
-    return 'مرحبًا الإجازة الذهبية، أرغب في حجز:\n' +
-      'الوجهة: ' + d + '\n' +
-      'نوع الحجز: ' + type + '\n' +
-      'تاريخ الوصول: ' + (document.getElementById('cin').value || '-') + '\n' +
-      'تاريخ المغادرة: ' + (document.getElementById('cout').value || '-') + '\n' +
-      'عدد الأفراد: ' + document.getElementById('guests').value +
-      (notes ? '\nملاحظات: ' + notes : '');
-  }
-  function refreshSend(){ sendBtn.href = wa(buildMsg()); }
-  refreshSend();
-  document.getElementById('book').addEventListener('input', refreshSend);
-  document.getElementById('book').addEventListener('change', refreshSend);
-  document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click', refreshSend); });
-  sendBtn.addEventListener('click', refreshSend);
-  document.getElementById('book').addEventListener('submit', function(e){ e.preventDefault(); refreshSend(); sendBtn.click(); });
 })();
 </script>
 
